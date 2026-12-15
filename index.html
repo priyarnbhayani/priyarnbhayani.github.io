@@ -44,10 +44,10 @@ h1 span{font-style:italic;margin-left:.06em}
 .copy a:hover{background:white;color:var(--ink)}
 .controls{position:absolute;left:5%;right:5%;bottom:4%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .hint{font-size:10px;color:#c0d8dd;letter-spacing:.16em}
-button{color:white;background:#09162260;border:1px solid #ffffff70;border-radius:50%;width:44px;height:44px;cursor:pointer;pointer-events:auto;display:grid;place-items:center}
-button:hover{background:#32657d}
-button:before{content:"";width:6px;height:13px;border-inline:3px solid}
-button[data-paused="true"]:before{border:7px solid transparent;border-left:11px solid white;width:0;height:0;margin-left:10px}
+.controls button{color:white;background:#09162260;border:1px solid #ffffff70;border-radius:50%;width:44px;height:44px;cursor:pointer;pointer-events:auto;display:grid;place-items:center}
+.controls button:hover{background:#32657d}
+.controls button:before{content:"";width:6px;height:13px;border-inline:3px solid}
+.controls button[data-paused="true"]:before{border:7px solid transparent;border-left:11px solid white;width:0;height:0;margin-left:10px}
 .band{background:#0b1c27;color:var(--paper)}
 .section{display:grid;grid-template-columns:36% 1fr;padding:96px 0;gap:5%}
 h2{font-size:clamp(42px,5.3vw,80px);letter-spacing:-.065em;line-height:.96;font-style:italic}
@@ -69,6 +69,29 @@ h1{font-size:min(15.5vw,8.5svh);line-height:.95}h1 span{display:block}
 .controls{bottom:2.5%}.hint{font-size:9px}
 .row p{font-size:17px}.section{padding:48px 0}footer .links{gap:16px}}
 @media(max-height:700px) and (min-width:701px){h1{font-size:8vw}.title{top:16%}}
+details{margin-top:16px}
+summary,.cite{cursor:pointer;min-height:44px;font:inherit;font-size:16px;color:#99dfed}
+summary{list-style:none;padding:10px 0}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'+';display:inline-block;width:25px}
+details[open] summary:before{content:'−'}
+details p{color:#d3e2ec}
+details a{text-decoration:underline;text-underline-offset:4px}
+summary:hover,.cite:hover{text-decoration:underline;text-underline-offset:5px}
+fieldset{padding:0;margin:20px 0;border:none;font-size:16px}
+fieldset label{display:inline-block;padding:10px 15px 10px 0;cursor:pointer}
+input{accent-color:#e98759}
+.count{display:grid;grid-template-columns:6em 1fr 2em;align-items:center;gap:12px;font-size:16px;margin:9px 0}
+.count i{height:8px;background:#88d7e5;width:var(--bar)}
+.count b{text-align:right}
+#totals{display:block;font-size:16px;margin-top:18px}
+.cite{background:none;border:none;color:#17677a;padding:0;margin-top:10px}
+.citation{overflow-wrap:anywhere;user-select:all;font-size:16px}
+.paper a{display:block}
+.paper:after{pointer-events:none}
+.paper:hover h3{color:inherit}
+.paper a:hover h3{color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){.count i{transition:width .45s}details[open] p{animation:appear .3s ease-out}@keyframes appear{from{opacity:0;transform:translateY(4px)}}}
 </style></head>
 <body id="top">
 <header class="wrap">
@@ -83,26 +106,67 @@ h1{font-size:min(15.5vw,8.5svh);line-height:.95}h1 span{display:block}
 <div class="copy">
 <div class="links"><a class="primary" href="https://github.com/priyarnbhayani">GitHub ↗</a><a href="https://www.linkedin.com/in/priyarnbhayani/">LinkedIn ↗</a></div>
 </div>
-<div class="controls"><span class="hint">Move or tap to guide the jellyfish</span><button aria-label="Pause animation" title="Pause animation"></button></div>
+<div class="controls"><span class="hint">Move to guide · Tap for bubbles</span><button aria-label="Pause animation" title="Pause animation"></button></div>
 </section>
 <div class="band" id="experience">
 <section class="wrap section" aria-labelledby="background">
 <h2 id="background">Experience<br>&amp; education</h2>
 <div>
-<div class="row"><span class="date">2025 to 2026</span><h3>University College Dublin</h3><p>MSc programme in Advanced Artificial Intelligence</p></div>
-<div class="row"><span class="date">January to June 2025</span><h3>Reserve Bank of India</h3><p>As a research intern in the Data Sciences Lab, I built a tool that used a language model to extract information from documents. I compared prompts and checked whether the results followed the required format.</p></div>
-<div class="row"><span class="date">January to July 2024</span><h3>Centre for Development of Advanced Computing</h3><p>During my internship, I trained two models to detect sensitive information in emails and files. I examined cases where the models flagged ordinary text as sensitive.</p></div>
+<div class="row"><span class="date">June to December 2026</span><h3>Tyndall National Institute</h3>
+<p>I analysed 71 papers on semiconductor research and examined how international collaborations affect publication counts.</p>
+<details><summary>How can three papers count as five?</summary>
+<p>In this fictional example, researchers in Ireland and Japan wrote one paper together. Ireland contributed a second paper, and Japan and Singapore collaborated on a third.</p>
+<fieldset><legend>How should a shared paper count?</legend>
+<label><input name="count" type="radio" value="full" checked> Once per country</label>
+<label><input name="count" type="radio" value="split"> Split equally</label></fieldset>
+<div class="count">Ireland<i style="--bar:100%"></i><b>2</b></div>
+<div class="count">Japan<i style="--bar:100%"></i><b>2</b></div>
+<div class="count">Singapore<i style="--bar:50%"></i><b>1</b></div>
+<output id="totals">Total credit is 5 across 3 papers. Each country gets full credit for a shared paper.</output>
+</details></div>
+<div class="row"><span class="date">2025 to 2026</span><h3>University College Dublin</h3><p>MSc programme in Advanced Artificial Intelligence</p><details><summary>Explore my work</summary><p><a href="examples.html#rfp">Check a tender answer against the source PDF</a></p><p><a href="ireland-ageing-atlas/">Explore population projections for eight Irish regions</a></p></details></div>
+<div class="row"><span class="date">January to June 2025</span><h3>Reserve Bank of India</h3><p>As a research intern in the Data Sciences Lab, I built a tool that used a language model to extract information from documents.</p><details><summary>How I tested the tool</summary><p>I compared prompts, checked the extracted fields against a common format and studied how reducing numerical precision affected the model under memory constraints.</p></details></div>
+<div class="row"><span class="date">January to July 2024</span><h3>Centre for Development of Advanced Computing</h3><p>During my internship, I trained two models to detect sensitive information in emails and files.</p><details><summary>What I checked</summary><p>I tested RoBERTa and a bidirectional LSTM on examples of ordinary text that resembled sensitive information. I examined the false alarms to see what confused the models.</p></details></div>
 <div class="row"><span class="date">2020 to 2024</span><h3>Usha Mittal Institute of Technology</h3><p>BTech in Computer Science and Technology, SNDT Women’s University, Mumbai</p></div>
 </div></section></div>
 <section class="wrap section" id="papers" aria-labelledby="papers-title">
 <h2 id="papers-title">Papers</h2>
 <div>
-<a class="row paper" href="https://doi.org/10.1109/ARIIA63345.2024.11051471"><span class="date">IEEE ARIIA · 2024</span><h3>DataSentinel: Advanced Detection of Sensitive Information with Machine Learning</h3><p>P. R. N. Bhayani and M. Chavan</p></a>
-<a class="row paper" href="https://doi.org/10.1109/CONECCT62155.2024.10677230"><span class="date">IEEE CONECCT · 2024</span><h3>Double Layer Cipher Cryptography Communication System</h3><p>P. R. Bhayani, A. Fating, N. Gupta and S. Pundkar</p></a>
+<div class="row paper"><a href="https://doi.org/10.1109/ARIIA63345.2024.11051471"><span class="date">IEEE ARIIA · 2024</span><h3>DataSentinel: Advanced Detection of Sensitive Information with Machine Learning</h3><p>P. R. N. Bhayani and M. Chavan</p></a><button type="button" class="cite" aria-live="polite">Copy citation</button><p class="citation" hidden></p></div>
+<div class="row paper"><a href="https://doi.org/10.1109/CONECCT62155.2024.10677230"><span class="date">IEEE CONECCT · 2024</span><h3>Double Layer Cipher Cryptography Communication System</h3><p>P. R. Bhayani, A. Fating, N. Gupta and S. Pundkar</p></a><button type="button" class="cite" aria-live="polite">Copy citation</button><p class="citation" hidden></p></div>
 </div>
 </section>
 </main>
 <footer><div class="wrap"><strong>Priya RN. Bhayani</strong><div class="links"><a class="text" href="https://www.linkedin.com/in/priyarnbhayani/">Contact on LinkedIn ↗</a><a class="text" href="#top">Back to top ↑</a></div></div></footer>
+<script>
+const counts = document.querySelectorAll('.count');
+function updateCredit(){
+ const split=document.querySelector('[name=count]:checked').value==='split';
+ const values=split?[1.5,1,.5]:[2,2,1];
+ counts.forEach((row,i)=>{
+  row.querySelector('i').style.setProperty('--bar',values[i]*50+'%');
+  row.querySelector('b').textContent=values[i];
+ });
+ document.querySelector('#totals').textContent=split?'Total credit is 3 across 3 papers. Each shared paper contributes half to each country.':'Total credit is 5 across 3 papers. Each country gets full credit for a shared paper.';
+}
+document.querySelectorAll('[name=count]').forEach(input=>input.onchange=updateCredit);
+updateCredit();
+document.querySelectorAll('.cite').forEach(button=>{
+ const row=button.parentElement;
+ const [event,year]=row.querySelector('.date').textContent.split(' · ');
+ const text=row.querySelector('p').textContent+' ('+year+'). '+row.querySelector('h3').textContent+'. '+event+'. '+row.querySelector('a').href;
+ button.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(text);
+   button.textContent='Citation copied';
+   setTimeout(()=>button.textContent='Copy citation',2400);
+  }catch{
+   const output=row.querySelector('.citation');
+   output.hidden=false;output.textContent=text;button.textContent='Select the citation below to copy';
+  }
+ };
+});
+</script>
 <script>
 const stage=document.querySelector('.hero'),canvas=stage.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
 const toggle=stage.querySelector('button'),hint=stage.querySelector('.hint');
@@ -192,7 +256,45 @@ function jelly(t){
  ctx.restore();
 }
 const title=stage.querySelector('.title'),copy=stage.querySelector('.copy');
-function draw(){
+const shoal=Array.from({length:26},(_,i)=>({offset:random(),height:random(),size:random(),phase:random()*6.28,dx:0,dy:0}));
+let bubbles=[],touchX=-500,touchY=-500;
+function swim(t,dt,cx,cy){
+ const unit=Math.min(1.35,w/630,h/720),top=title.offsetTop+title.offsetHeight+24,base=copy.offsetTop-25;
+ ctx.save();
+ for(const fish of shoal){
+  const k=fish.offset,side=fish.phase>3.9?-1:1;
+  const centre=((t*(side===1?.035:.024)+(side===1?.31:.37))%1*1.72-.36)*w;
+  const px=(side===1?centre:w-centre)+side*(k-.5)*Math.min(390,w*.51);
+  const py=top+(base-top)*(side===1?.33:.72)+unit*(60*(fish.height-.5)+15*sin(t*.9+k*4)+7*sin(fish.phase+t*.85));
+  const dist=Math.hypot(px-touchX,py-touchY),near=Math.hypot(px-cx,py-cy);
+  const flee=dist<100&&t-burst<1.6,avoid=near<102*unit;
+  const amount=flee?92:avoid?55*unit:0;
+  const angle=Math.atan2(py-(flee?touchY:cy),px-(flee?touchX:cx));
+  const easing=1-Math.exp(-dt*(flee?8:2.1));
+  fish.dx+=(amount*cos(angle)-fish.dx)*easing;
+  fish.dy+=(amount*sin(angle)-fish.dy)*easing;
+  const size=unit*(.64+fish.size*.88);
+  ctx.save();ctx.translate(px+fish.dx,Math.max(top,Math.min(base,py+fish.dy)));
+  ctx.scale(side*size,size);ctx.rotate(.12*sin(t*3+fish.phase)+fish.dy*.004*side);
+  ctx.globalAlpha=.44+.42*fish.size;
+  const tail=sin(t*9+fish.phase)*3;
+  ctx.fillStyle='#245468';ctx.beginPath();
+  ctx.moveTo(-9,0);ctx.lineTo(-16+tail,-5);ctx.lineTo(-15+tail,5);ctx.closePath();
+  ctx.moveTo(-10,0);ctx.quadraticCurveTo(2,-8,12,0);ctx.quadraticCurveTo(2,7,-10,0);ctx.fill();
+  ctx.strokeStyle='#7ed6e0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-9,-.6);ctx.quadraticCurveTo(2,-7,11,-.5);ctx.stroke();
+  ctx.restore()
+ }
+ bubbles=bubbles.filter(b=>t-b.start<4);
+ for(const b of bubbles){
+  const age=t-b.start,px=b.x+sin(age*4+b.phase)*10+b.drift*age,py=b.y-age*b.speed;
+  ctx.globalAlpha=Math.max(0,.8-age*.2);ctx.strokeStyle='#99e7ff';ctx.lineWidth=.85;
+  ctx.beginPath();ctx.arc(px,py,b.r,0,2*PI);ctx.stroke();
+  ctx.fillStyle='#e7ffff';ctx.beginPath();ctx.arc(px-b.r*.34,py-b.r*.43,b.r*.22,0,2*PI);ctx.fill();
+ }
+ ctx.restore()
+}
+
+function draw(dt=0){
  const t=time,top=title.offsetTop+title.offsetHeight,bottom=copy.offsetTop;
  const scale=Math.min(w/505,h/810,1.5,(bottom-top-20)/280);
  const cx=w*(.5+x*.34)+scale*18*sin(.72*t),cy=top+(bottom-top)*.5-64*scale+y*Math.max(0,(bottom-top-260*scale)*.43)+scale*(6*cos(t*.85)+3*sin(2.35*t));
@@ -206,7 +308,7 @@ function draw(){
   ctx.beginPath();ctx.arc(px,py,radius,0,2*PI);ctx.fill();
  }
  ctx.globalCompositeOperation='source-over';
- ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.rotate(.2*sin(.93*t)-.18+(tx-x)*.24);jelly(t);ctx.restore();
+ swim(t,dt,cx,cy); ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.rotate(.2*sin(.93*t)-.18+(tx-x)*.24);jelly(t);ctx.restore();
  const age=t-burst;
  if(age<1.6){
   ctx.strokeStyle='rgba(159,239,255,'+.32*(1-age/1.6)+')';
@@ -219,7 +321,7 @@ function tick(now){
  if(dt>=1/36){
   time+=dt;last=now;
   x+=(tx-x)*dt*3.1;y+=(ty-y)*dt*3.1;
-  draw()
+  draw(dt)
  }
  run()
 }
@@ -231,7 +333,11 @@ function guide(e){
  const rect=canvas.getBoundingClientRect();
  tx=2*(e.clientX-rect.left)/rect.width-1;
  ty=2*(e.clientY-rect.top)/rect.height-1;
- if(e.type==='pointerdown')burst=time;
+ if(e.type==='pointerdown'){
+  burst=time;touchX=e.clientX-rect.left;touchY=e.clientY-rect.top;
+  bubbles=bubbles.slice(-40);
+  for(let i=0;i<14;i++)bubbles.push({x:touchX+random()*32-16,y:touchY+random()*18,start:time,r:1+random()*5,phase:random()*6,drift:random()*31-15,speed:45+random()*69});
+ }
 }
 canvas.onpointermove=canvas.onpointerdown=guide;
 canvas.onpointerleave=e=>{if(e.pointerType==='mouse'&&!paused)tx=ty=0};
@@ -242,7 +348,7 @@ function setMotion(value){
  toggle.dataset.paused=String(paused);
  toggle.title=paused?'Play animation':'Pause animation';
  toggle.setAttribute('aria-label',toggle.title);
- hint.textContent=paused?'Motion paused':'Move or tap to guide the jellyfish';
+ hint.textContent=paused?'Motion paused':'Move to guide · Tap for bubbles';
  run()
 }
 toggle.onclick=()=>setMotion(!paused);
