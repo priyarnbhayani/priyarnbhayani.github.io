@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priya RN Bhayani | Research and projects</title>
+<meta name="description" content="Explore Ireland's regional population projections, try a document retrieval experiment and read research notes by Priya RN Bhayani.">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1140px,90%);font:18px/1.53 Georgia,serif;color:#151515;background:white}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+header,footer,nav,.links{display:flex;align-items:center;gap:24px;flex-wrap:wrap;font:15px/1.5 Arial,sans-serif}
+header,footer{justify-content:space-between;padding:21px 0;border-bottom:1px solid}
+header strong{letter-spacing:1.6px}
+.intro,article,.pair{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;align-items:center;padding:56px 0 62px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(44px,5.25vw,78px);letter-spacing:-.055em}
+.label{display:block;font:12px/1.6 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.55px;margin-bottom:12px}
+.intro p{font-size:21px;line-height:1.48}
+h2{font-size:clamp(32px,3.2vw,45px);margin-bottom:20px}
+h3{font-size:27px;margin-bottom:14px}
+p+p{margin-top:13px}
+article,.pair{border-top:1px solid;padding:46px 0;grid-template-columns:1fr 1.18fr;align-items:start}
+img{display:block;width:100%;height:auto;border:1px solid #ddd}
+.links{margin-top:24px;gap:20px}
+.primary{display:inline-block;color:white;background:#171717;padding:10px 18px;text-decoration:none}
+.primary:hover{background:#444}
+#retrieval{scroll-margin:20px}
+.panel{padding:24px;border:1px solid #bbb;font:16px/1.5 Arial,sans-serif}
+.panel label{display:block;font-weight:bold}
+input{width:100%;margin:12px 0;accent-color:#151515;min-height:22px;cursor:pointer}
+output{font-variant-numeric:tabular-nums}
+ol{padding:0;list-style:none;margin:12px 0}
+li{border-top:1px solid #ccc;padding:10px 0}
+li b{display:inline-block;width:28px}
+.metrics{display:flex;gap:18px;flex-wrap:wrap;font-size:17px;font-weight:bold}
+#finding{font:17px/1.45 Georgia,serif;margin-top:12px}
+.pair{grid-template-columns:1fr 1fr}
+footer{border-block:1px solid transparent;border-top:2px solid;margin-bottom:24px}
+@media(max-width:780px){
+header,nav,footer{gap:15px;font-size:14px}
+.intro,article,.pair{display:block;padding:28px 0}
+.intro p,article>div+div,article>a,.pair>div+div{display:block;margin-top:24px}
+.intro p,body{font-size:17px}.label{letter-spacing:1px}.panel{padding:16px}
+}
+</style></head>
+<body>
+<header><strong>PRB</strong><nav aria-label="Projects"><a href="#atlas">Atlas</a><a href="#retrieval">Search experiment</a><a href="#studies">Studies</a></nav></header>
+<main>
+<div class="intro">
+<div><span class="label">Advanced Artificial Intelligence · University College Dublin</span><h1>Priya RN Bhayani</h1></div>
+<div><p>I work on information retrieval and public data. My projects include a regional population atlas and experiments on how people find and interpret evidence in documents.</p>
+<div class="links"><a href="https://github.com/priyarnbhayani">GitHub</a><a href="https://www.linkedin.com/in/priyarnbhayani/">LinkedIn</a></div></div>
+</div>
+<article id="atlas">
+<div><span class="label">01 &nbsp; / &nbsp; Demography</span>
+<h2>Ireland Regional Ageing Atlas</h2>
+<p>How might Ireland’s eight regions age under different migration assumptions? I built an interactive atlas using population projections from Ireland’s Central Statistics Office.</p>
+<p>Under moderate migration, the Mid-East has the fastest projected growth in residents aged 65 and over between 2022 and 2042. By 2042, the Mid-West has the highest ratio of older to working-age residents.</p>
+<div class="links"><a class="primary" href="https://priyarnbhayani.github.io/ireland-ageing-atlas/">Explore the atlas</a><a href="https://github.com/priyarnbhayani/ireland-ageing-atlas/blob/main/docs/methodology.md">Method</a><a href="https://github.com/priyarnbhayani/ireland-ageing-atlas">Code</a></div></div>
+<a href="https://priyarnbhayani.github.io/ireland-ageing-atlas/"><img src="atlas.png" width="1440" height="1000" alt="Open the Atlas to compare Irish regions on the map and trend charts"></a>
+</article>
+<article id="retrieval">
+<div><span class="label">02 &nbsp; / &nbsp; Information retrieval</span>
+<h2>When do proposals close?</h2>
+<p>In this fictional tender, the buyer puts the closing date in one clause and the time in another. A search for “closing date for proposals” ranks clauses by the number of matching words.</p>
+<p>Move the slider to change how many results the reviewer sees. Precision measures the share of returned clauses that help answer the question. Recall measures the share of the two relevant clauses found.</p>
+<div class="links"><a href="https://github.com/priyarnbhayani/ireland-ageing-atlas/blob/main/portfolio/demos/retrieval.py">Python example</a></div></div>
+<div class="panel">
+<label for="depth">Results shown &nbsp; <output id="count" for="depth">1</output> of 4</label>
+<input id="depth" type="range" min="1" max="4" value="1" step="1">
+<div aria-live="polite">
+<ol id="clauses"><li><b>A</b>The closing date for proposals is 15 May.</li></ol>
+<div class="metrics"><output id="precision">Precision 100%</output><output id="recall">Recall 50%</output></div>
+<p id="finding">The date is clear. The time is still missing.</p>
+</div></div>
+</article>
+<section class="pair" id="studies" aria-label="Further studies">
+<div><span class="label">03 &nbsp; / &nbsp; Numerical methods</span>
+<h3>Asymmetric quantisation</h3><p>How much accuracy is lost when real numbers are stored as integers? For five example values, increasing the precision from four to eight bits reduced the maximum absolute error from 0.1 to about 0.0059.</p>
+<div class="links"><a href="https://github.com/priyarnbhayani/asymmetric-quantization">Reproduce the calculation</a></div></div>
+<div><span class="label">04 &nbsp; / &nbsp; AI ethics</span>
+<h3>Should a hiring tool analyse video?</h3>
+<p>Anjali Singh and I examined automated interviewing in a case study of HireVue. In my reflection, I asked whether better predictive accuracy would justify using an applicant’s gaze in a hiring decision.</p>
+<div class="links"><a href="https://github.com/priyarnbhayani/ireland-ageing-atlas/blob/main/portfolio/hiring.md">Read the case study</a></div></div>
+</section>
+</main>
+<footer>Priya RN Bhayani<nav aria-label="Professional links"><a href="https://github.com/priyarnbhayani">GitHub</a><a href="https://www.linkedin.com/in/priyarnbhayani/">LinkedIn</a></nav></footer>
+<script>
+const clauses = {A:"The closing date for proposals is 15 May.", B:"Submit a signed declaration of conflicts.", C:"The closing time for proposals is noon UTC.", D:"Questions must reach the buyer by 1 May."};
+const words = text => text.toLowerCase().match(/[a-z]+/g);
+const query = words("closing date for proposals");
+const score = id => query.filter(word=>words(clauses[id]).includes(word)).length;
+const order = Object.keys(clauses).sort((a,b)=>score(b)-score(a)||a.localeCompare(b));
+const el = id=>document.getElementById(id);
+function update(){
+ const k=Number(el("depth").value);
+ const selected=order.slice(0,k);
+ const hits=selected.filter(id=>id==="A"||id==="C").length;
+ el("count").value=k;
+ el("clauses").replaceChildren(...selected.map(id=>{
+  const item=document.createElement("li"), key=document.createElement("b");
+  key.textContent=id; item.append(key,clauses[id]); return item;
+ }));
+ el("precision").value="Precision "+Math.round(hits*100/k)+"%";
+ el("recall").value="Recall "+hits*50+"%";
+ el("finding").textContent=k===1?"The date is clear. The time is still missing.":k===2?"The two clauses give the full deadline of 15 May at noon UTC.":"The deadline is 15 May at noon UTC. The extra results add no evidence about it.";
+}
+el("depth").addEventListener("input",update);
+update();
+</script>
+</body></html>
