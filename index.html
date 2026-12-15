@@ -14,72 +14,145 @@ openStudy();
 addEventListener("hashchange",openStudy);
 </script>
 <style>
+:root{--ink:#131f39;--blue:#234de0;--paper:#fff9ed;--orange:#ff6635}
 *{box-sizing:border-box}
-body{margin:0;background:#fff7e9;color:#102b49;font:20px/1.53 Arial,sans-serif}
-main{width:min(1200px,88%);min-height:100svh;margin:auto;display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:6%;padding:6vh 0}
-h1{font: bold clamp(64px,7.9vw,112px)/.93 Arial,sans-serif;letter-spacing:-.065em;margin:0 0 .36em -.045em}
-h1 span{display:block;color:#1856be}
-p{max-width:39ch;margin:0 0 .8em;letter-spacing:-.02em;text-wrap:pretty}
-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-a{display:inline-flex;align-items:center;gap:10px;padding:12px 21px;border-radius:32px;text-decoration:none;color:inherit;font-size:16px;font-weight:bold;background:transparent;border:1.5px solid #102b49}
-a:first-child{border-color:transparent;background:#1856be;color:white}
-
-a:hover,a:focus-visible{outline:2px solid #102b49;outline-offset:4px}
-svg{display:block;width:100%;max-height:86svh}
-@media(max-width:980px){body{font-size:18px}a{padding:11px 15px}nav{gap:9px}}
-@media(max-width:780px){main{grid-template-columns:1fr;gap:36px;width:min(87%,490px);padding:48px 0}h1{font-size:clamp(57px,16vw,86px)}nav{margin-top:24px;gap:8px}a{font-size:15px;gap:5px;padding:12px 15px}svg{max-height:none}}
-@media(max-width:380px){a{padding:11px;font-size:14px}}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.5 Arial,sans-serif}
+.wrap{width:min(87%,1240px);margin:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:6px}
+header,nav,.links,footer .wrap{display:flex;align-items:center}
+header,footer .wrap{justify-content:space-between}
+header{height:92px;border-bottom:1px solid #131f3938}
+.mark{font-size:28px;font-weight:900;letter-spacing:-.08em;display:flex;gap:8px;align-items:center}
+.mark svg{width:37px;transform:rotate(12deg)}
+nav,.links{gap:clamp(20px,3vw,46px);font-size:16px;font-weight:bold}
+nav a:hover,.text:hover{text-decoration:underline;text-underline-offset:6px}
+.cv,.primary{padding:10px 21px;border-radius:32px;border:1.6px solid;display:inline-flex;align-items:center;gap:15px}
+.primary{padding:14px 26px;background:var(--blue);color:white;border-color:var(--blue)}
+.cv:hover,.primary:hover{color:white;background:var(--ink);border-color:var(--ink);text-decoration:none}
+.hero{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;min-height:clamp(620px,calc(97svh - 92px),880px);padding:56px 0 74px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(76px,9vw,136px);line-height:.91;letter-spacing:-.065em;margin:26px 0 28px -.05em}
+h1 span{display:block;color:var(--blue)}
+h1 i{color:var(--orange);font-style:normal}
+.eyebrow,.date{font: bold 14px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em}
+.eyebrow{display:flex;gap:11px;align-items:center}
+.eyebrow:before{content:"";width:12px;height:12px;background:var(--orange);border-radius:50%}
+.hero p{font-size:clamp(19px,1.55vw,23px);line-height:1.45;max-width:38ch;letter-spacing:-.024em;text-wrap:pretty}
+.links{margin-top:30px}
+.art{border:0;background:none;display:block;padding:0;width:100%;cursor:pointer;color:inherit;position:relative}
+.art svg{display:block;width:100%;overflow:visible}
+#face{transform-origin:250px 225px;animation:blink 5s infinite}
+@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.04)}}
+#machine{transition:transform .28s}
+.art:hover #machine{transform:translateY(-7px)}
+.art:active #machine{transform:translateY(3px)}
+.art[data-mode="1"] #smile,.art[data-mode="2"] #smile,#wave,#hello{display:none}
+.art[data-mode="1"] #hello,.art[data-mode="2"] #wave{display:block}
+.band{background:var(--blue);color:var(--paper)}
+.section{display:grid;grid-template-columns:34% 1fr;padding:96px 0;gap:4%}
+h2{font-size:clamp(42px,4.7vw,72px);letter-spacing:-.055em;line-height:1.08}
+.row{display:block;border-top:1px solid #ffffff70;padding:26px 0 32px}
+.row:last-child{padding-bottom:0}
+.row p{margin-top:10px;max-width:57ch}
+h3{font-size:clamp(25px,2.1vw,34px);line-height:1.13;letter-spacing:-.045em;margin-top:8px}
+.paper{border-color:#131f3955;padding-right:44px;position:relative}
+.paper:after{content:"↗";position:absolute;right:2px;top:24px;font-size:32px;color:var(--blue)}
+.paper:hover h3{color:var(--blue)}
+footer .wrap{border-top:1px solid #131f3955;padding:32px 0;gap:18px;flex-wrap:wrap;font-size:16px}
+footer .links{margin:0}
+@media(max-width:900px){.hero{min-height:540px}nav,.links{font-size:15px}.hero p{font-size:18px}.section{grid-template-columns:1fr;gap:32px;padding:62px 0}}
+@media(max-width:760px){.wrap{width:min(88%,510px)}header{height:76px}.hero{grid-template-columns:1fr;gap:24px;padding:45px 0 32px}.art{width:94%;max-width:385px;margin:auto}h1{font-size:clamp(64px,18vw,96px);margin:18px 0 20px}.eyebrow,.date{font-size:12px}.links{margin-top:22px;gap:24px}nav{gap:16px;font-size:14px}.cv{padding:7px 12px;gap:5px}.mark{font-size:0;gap:0}.mark svg{width:32px}.primary{padding:11px 20px}.row p{font-size:17px}.section{padding:48px 0}footer .links{gap:16px}}
+@media(max-width:365px){nav{gap:10px;font-size:13px}.hero p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){#face{animation:none}#machine{transition:none}}
 </style>
 </head>
-<body>
+<body id="top">
+<header class="wrap">
+<a class="mark" href="#top" aria-label="Priya RN Bhayani, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path stroke="#234de0" stroke-width="7" d="M20 0v40M0 20h40M6 6l28 28M6 34L34 6"/></svg>PRB</a>
+<nav aria-label="Main"><a href="#experience">Experience</a><a href="#papers">Papers</a><a class="cv" href="Priya-Bhayani-CV.pdf">CV <span aria-hidden="true">↗</span></a></nav>
+</header>
 <main>
-<div>
-<h1>Priya RN <span>Bhayani</span></h1>
-<p>I work with AI and data. I like finding patterns in messy information and making them easier to understand.</p>
-<p>I studied Advanced Artificial Intelligence at University College Dublin.</p>
-<nav aria-label="Find me online" id="projects">
-<a href="https://github.com/priyarnbhayani">GitHub <span aria-hidden="true">↗</span></a>
-<a href="Priya-Bhayani-CV.pdf" aria-label="Read my CV (PDF)">CV <span aria-hidden="true">↗</span></a>
-<a href="https://www.linkedin.com/in/priyarnbhayani/">LinkedIn <span aria-hidden="true">↗</span></a>
-</nav>
+<section class="hero wrap" aria-label="Introduction">
+<div><div class="eyebrow">AI &amp; data science</div>
+<h1>Priya RN <span>Bhayani<i>.</i></span></h1>
+<p>I build tools that help people find answers in documents and see patterns in public data. I also study where AI gets things wrong.</p>
+<div class="links"><a class="primary" href="https://github.com/priyarnbhayani">GitHub <span aria-hidden="true">↗</span></a><a class="text" href="https://www.linkedin.com/in/priyarnbhayani/">LinkedIn ↗</a></div>
 </div>
-<svg viewBox="0 0 540 620" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<button class="art" type="button" aria-label="Change the computer display" title="Click to change the display" data-mode="0">
+<svg viewBox="0 0 560 520" aria-hidden="true">
 <defs>
-<clipPath id="window"><path d="M0 595V270a270 270 0 0 1 540 0v325q0 25-25 25H25Q0 620 0 595Z"/></clipPath>
-<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
-<path id="bird" d="M-21 -5Q-7 -5 0 5Q5 -8 19 -11" fill="none" stroke="#102b49" stroke-width="3.5" stroke-linecap="round"/>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#152342" opacity=".34"/></pattern>
+<pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6" stroke="#688bdc" stroke-width="1" opacity=".45"/></pattern>
+<path id="star" d="M0 -37Q4 -4 30 0Q4 4 0 37Q-4 4 -30 0Q-4 -4 0 -37Z"/>
 </defs>
-<g clip-path="url(#window)">
-<path fill="#92c9ef" d="M0 0H540V620H0z"/>
-<circle cx="191" cy="228" r="95" fill="#ff7635"/>
-<g fill="#fff7e9">
-<path d="M0 218H227L17 206ZM30 251H173L0 243ZM540 157H308L503 144Z"/>
+<circle cx="286" cy="250" r="221" fill="#ffb632"/>
+<circle cx="286" cy="250" r="221" fill="url(#dots)" opacity=".34"/>
+<ellipse cx="288" cy="456" rx="231" ry="27" fill="#132443"/>
+<g stroke="#131f39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M344 402C581 425 457 296 521 335S476 456 469 443" fill="none" stroke-width="6"/>
+<g id="machine">
+<g transform="rotate(-6 271 250)">
+<path d="M152 83H372Q385 83 399 94L457 142Q468 150 468 167V365Q468 380 453 385L381 410H151Z" fill="#2150e1"/>
+<path d="M402 118L451 158Q456 162 456 177V357L400 379Z" fill="url(#dots)" stroke="none"/>
+<path d="M416 230v64m11-56v52m11-44v40m10-33v28" stroke-width="6"/>
+<rect x="114" y="83" width="286" height="327" rx="28" fill="#fff9ed"/>
+<rect x="133" y="105" width="248" height="208" rx="27" fill="#9bb6ff"/>
+<path d="M143 304L162 282H355L374 305Q370 311 354 311H155Z" fill="#d3ddff" stroke="none"/>
+<rect x="146" y="119" width="222" height="180" rx="39" fill="#131f39"/>
+<rect x="146" y="119" width="222" height="180" rx="39" fill="url(#lines)"/>
+<path d="M162 166Q162 137 190 135" fill="none" stroke="#576885" stroke-width="6"/>
+<g id="smile" fill="#fff9ed" stroke="none">
+<g id="face"><rect x="211" y="162" width="20" height="53" rx="10"/><rect x="284" y="162" width="20" height="53" rx="10"/></g>
+<path d="M219 232Q257 277 296 232" fill="none" stroke="#fff9ed" stroke-width="10"/>
+<path d="M181 224h22m109 0h22" stroke="#ff6936" stroke-width="9"/>
 </g>
-<use href="#bird" transform="translate(259 107) rotate(9)"/>
-<use href="#bird" transform="translate(212 83) scale(.66)"/>
-<use href="#bird" transform="translate(312 124) scale(.54)"/>
-<path fill="#4279b9" d="M0 279L44 273 85 290 112 292 147 306 198 317 217 331H0Z"/>
-<path fill="#1856be" d="M0 325H540V620H0Z"/>
-<path fill="#ffbd79" d="M87 325H295L166 335 248 340 117 348 197 338 138 335Z M153 360L223 355 192 363Z"/>
-<path fill="#fdf5e0" d="M368 200H391L405 325H354Z"/>
-<path fill="#eb5222" d="M365 226H394L397 254H362ZM359 279H400L403 304H356Z"/>
-<path fill="#102b49" d="M358 199H401V206H358ZM366 196V173H393V196H389V177H370V196ZM361 174L378 162V153H381V162L398 174Z M376 264H382V273H376Z"/>
-<path fill="#ffc16a" d="M370 177H389V195H370Z"/>
-<path stroke="#102b49" stroke-width="2" fill="none" d="M358 201V191H401V201M379 175V191"/>
-<path fill="#fff7e9" d="M405 294H453V322H405Z"/>
-<path fill="#d94b20" d="M400 295L410 282H447L458 295Z"/>
-<path fill="#102b49" d="M419 305H427V322H419ZM436 303H442V310H436Z"/>
-<path fill="#102b49" d="M540 278L461 313 389 309 344 316 311 332 302 370 261 386 242 418 212 431 348 443 423 475 540 472Z"/>
-<path fill="#2b679d" d="M311 332L344 316 312 381 261 386 302 370ZM411 331L387 414 355 423 386 363ZM540 309L480 360 461 425 508 388Z"/>
-<path fill="#ed722e" d="M540 268L455 309 382 307 342 313 308 334 389 321 462 326 540 298Z"/>
-<path fill="#fff7e9" d="M0 390L163 383 84 391ZM235 422L216 435 348 443 298 446 408 471 248 448 159 439ZM0 473L112 454 85 465 175 461 116 471 0 487ZM101 514L233 484 194 501 283 497 197 512Z"/>
-<path fill="#102b49" d="M540 411L496 435 461 479 371 487 319 521 252 536 161 583 0 528V620H540Z"/>
-<path fill="#215995" d="M540 482L458 550 415 551 307 620H540ZM371 487L319 521 252 536 205 562 305 539Z"/>
-<path fill="#ee7433" d="M0 511L61 532 80 555 179 586 224 620H0Z"/>
-<path fill="#102b49" d="M0 550L105 582 148 620H0Z"/>
-<path filter="url(#paper)" opacity=".2" d="M0 0H540V620H0z"/>
+<text id="hello" x="257" y="231" fill="#fff9ed" stroke="none" font-family="Courier New,monospace" font-size="65" font-weight="bold" text-anchor="middle">Hi!</text>
+<path id="wave" d="M161 211H191L211 181 235 255 265 144 290 235 310 204H352" stroke="#ffb632" stroke-width="8" fill="none"/>
+<rect x="143" y="343" width="35" height="35" rx="7" fill="#ff6635"/>
+<path d="M161 351V361M152 357a10 10 0 1 0 18 0" fill="none" stroke-width="3"/>
+<path d="M268 357H368" stroke-width="10"/>
+<circle cx="367" cy="376" r="4" fill="#ff6635" stroke="none"/>
+<path d="M151 395H362" stroke="#b6c8f3" stroke-width="5"/>
 </g>
-</svg>
+</g>
+<g transform="rotate(-4 217 444)">
+<path d="M50 449L102 402H344L395 448V466Q395 476 382 476H61Q50 476 50 466Z" fill="#234de0"/>
+<path d="M50 449L102 402H344L395 449Q397 456 387 456H59Q47 456 50 449Z" fill="#fff9ed"/>
+<g stroke-width="2.5"><rect x="105" y="410" width="19" height="9" rx="2" fill="#ff6635"/><rect x="129" y="410" width="19" height="9" rx="2" fill="#abc3ff"/><rect x="153" y="410" width="19" height="9" rx="2" fill="#abc3ff"/><rect x="177" y="410" width="19" height="9" rx="2" fill="#abc3ff"/><rect x="201" y="410" width="19" height="9" rx="2" fill="#abc3ff"/><rect x="225" y="410" width="19" height="9" rx="2" fill="#abc3ff"/><rect x="249" y="410" width="19" height="9" rx="2" fill="#abc3ff"/><rect x="273" y="410" width="19" height="9" rx="2" fill="#abc3ff"/><rect x="297" y="410" width="19" height="9" rx="2" fill="#abc3ff"/><rect x="321" y="410" width="19" height="9" rx="2" fill="#abc3ff"/><rect x="92" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="119" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="146" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="173" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="200" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="227" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="254" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="281" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="308" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="335" y="424" width="22" height="9" rx="2" fill="#abc3ff"/><rect x="79" y="438" width="25" height="9" rx="2" fill="#abc3ff"/><rect x="109" y="438" width="25" height="9" rx="2" fill="#abc3ff"/><rect x="139" y="438" width="25" height="9" rx="2" fill="#abc3ff"/><rect x="169" y="438" width="25" height="9" rx="2" fill="#abc3ff"/><rect x="199" y="438" width="25" height="9" rx="2" fill="#abc3ff"/><rect x="229" y="438" width="25" height="9" rx="2" fill="#abc3ff"/><rect x="259" y="438" width="25" height="9" rx="2" fill="#abc3ff"/><rect x="289" y="438" width="25" height="9" rx="2" fill="#abc3ff"/><rect x="319" y="438" width="25" height="9" rx="2" fill="#abc3ff"/><rect x="349" y="438" width="25" height="9" rx="2" fill="#abc3ff"/>
+<rect x="139" y="438" width="167" height="9" rx="2" fill="#fff9ed"/></g></g>
+<path d="M421 452Q430 415 465 418Q491 420 501 447Q501 464 463 467T421 452Z" fill="#fff9ed"/>
+<path d="M434 431Q458 425 493 438M465 418L459 430" fill="none" stroke-width="3"/>
+<use href="#star" transform="translate(64 174) rotate(12)" fill="#ff6635"/>
+<use href="#star" transform="translate(454 73) scale(.91)" fill="#234de0"/>
+<use href="#star" transform="translate(502 104) scale(.45)" fill="#fff9ed"/>
+<path d="M66 303l-31 -8M67 318l-40 7M77 332l-24 18" fill="none" stroke-width="6"/>
+</g></svg>
+</button>
+</section>
+<div class="band" id="experience">
+<section class="wrap section" aria-labelledby="background">
+<h2 id="background">Experience<br>&amp; education</h2>
+<div>
+<div class="row"><span class="date">2025 to 2026</span><h3>University College Dublin</h3><p>MSc programme in Advanced Artificial Intelligence</p></div>
+<div class="row"><span class="date">January to June 2025</span><h3>Reserve Bank of India</h3><p>As a research intern in the Data Sciences Lab, I built a tool to extract information from documents. I tested how changing the wording of a prompt affected the answers.</p></div>
+<div class="row"><span class="date">January to July 2024</span><h3>Centre for Development of Advanced Computing</h3><p>During my research internship, I trained models to spot sensitive information in emails and files. I looked at which examples caused false alarms.</p></div>
+<div class="row"><span class="date">2020 to 2024</span><h3>Usha Mittal Institute of Technology</h3><p>BTech in Computer Science and Technology, SNDT Women’s University, Mumbai</p></div>
+</div></section></div>
+<section class="wrap section" id="papers" aria-labelledby="papers-title">
+<h2 id="papers-title">Papers</h2>
+<div>
+<a class="row paper" href="https://doi.org/10.1109/ARIIA63345.2024.11051471"><span class="date">IEEE ARIIA · 2024</span><h3>DataSentinel: Advanced Detection of Sensitive Information with Machine Learning</h3><p>P. R. N. Bhayani and M. Chavan</p></a>
+<a class="row paper" href="https://doi.org/10.1109/CONECCT62155.2024.10677230"><span class="date">IEEE CONECCT · 2024</span><h3>Double Layer Cipher Cryptography Communication System</h3><p>P. R. Bhayani, A. Fating, N. Gupta and S. Pundkar</p></a>
+</div>
+</section>
 </main>
+<footer><div class="wrap"><strong>Priya RN Bhayani</strong><div class="links"><a class="text" href="https://www.linkedin.com/in/priyarnbhayani/">Contact on LinkedIn ↗</a><a class="text" href="#top">Back to top ↑</a></div></div></footer>
+<script>
+const computer = document.querySelector('.art');
+computer.addEventListener('click', () => {
+  computer.dataset.mode = (Number(computer.dataset.mode) + 1) % 3;
+});
+</script>
 </body>
 </html>
